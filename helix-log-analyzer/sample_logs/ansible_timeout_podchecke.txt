@@ -1,0 +1,15 @@
+[Pipeline] stage (Web Containers)
+[Pipeline] { (Branch: midtier-user)
+TASK [midtier : Deploy user midtier container] *********************************
+changed: [helix-master-01]
+
+TASK [midtier : Validate midtier-user is up] ***********************************
+fatal: [helix-master-01]: FAILED! => {"changed": true, "cmd": "./podChecker.sh helix-prod deployment midtier-user 600", "msg": "non-zero return code", "rc": 1, "stderr": "", "stdout": "Waiting for deployment midtier-user in namespace helix-prod...\nTimeout: deployment midtier-user did not reach ready state within 600 seconds\nCurrent status: 0/2 pods ready\nPod midtier-user-7f8b9c6d5-xk2pm: 0/1 Running - CrashLoopBackOff\nPod midtier-user-7f8b9c6d5-lm4qn: 0/1 Running - CrashLoopBackOff\nLast restart reason: OOMKilled"}
+
+TASK [ansible.builtin.debug] ***************************************************
+ok: [helix-master-01] => {
+    "msg": "podChecker.sh timeout for midtier-user"
+}
+
+PLAY RECAP *********************************************************************
+helix-master-01            : ok=2    changed=1    unreachable=0    failed=1    skipped=0

@@ -1,0 +1,16 @@
+[Pipeline] stage (Platform)
+[Pipeline] { (Branch: fts)
+TASK [platform : Deploy platform fts container] ********************************
+fatal: [helix-master-01]: FAILED! => {"changed": true, "cmd": "helm upgrade --install platform-fts ./helm/platform -f ./helm/platform/values-fts.yaml -f ./helm/devops.yaml --namespace helix-prod --timeout 600s", "msg": "non-zero return code", "rc": 1, "stderr": "Error: UPGRADE FAILED: another operation (install/upgrade/rollback) is in progress\n", "stdout": ""}
+
+TASK [platform : Debug helm status] ********************************************
+ok: [helix-master-01] => {
+    "msg": "NAME: platform-fts\nLAST DEPLOYED: Wed Mar 15 10:23:45 2024\nNAMESPACE: helix-prod\nSTATUS: pending-upgrade\nREVISION: 3"
+}
+
+PLAY RECAP *********************************************************************
+helix-master-01            : ok=1    changed=1    unreachable=0    failed=1    skipped=0
+
+BUILD FAILURE - Pipeline: HELIX_FRESH #567
+Stage: Platform > fts
+Exception occured : hudson.AbortException: script returned exit code 2

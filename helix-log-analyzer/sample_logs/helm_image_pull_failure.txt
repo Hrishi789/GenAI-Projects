@@ -1,0 +1,15 @@
+[Pipeline] stage (Platform)
+[Pipeline] { (Branch: admin)
+TASK [platform : Deploy platform admin container] ******************************
+fatal: [helix-master-01]: FAILED! => {"changed": true, "cmd": "helm upgrade --install platform-admin ./helm/platform -f ./helm/platform/values-admin.yaml -f ./helm/devops.yaml --namespace helix-prod --timeout 600s", "msg": "non-zero return code", "rc": 1, "stderr": "Error: UPGRADE FAILED: timed out waiting for the condition\nWarning: release platform-admin failed\n", "stdout": ""}
+
+TASK [platform : Check platform admin pods] ************************************
+changed: [helix-master-01]
+
+TASK [platform : Debug admin pod status] ***************************************
+ok: [helix-master-01] => {
+    "msg": "NAME                        READY   STATUS             RESTARTS   AGE\nplatform-admin-0            0/1     ImagePullBackOff   0          5m23s\n\nEvents:\n  Warning  Failed     2m (x4 over 5m)    kubelet  Failed to pull image \"pun-harboreg-01.bmc.com/helixinnovationsuite/ars:23.3.04\": rpc error: code = NotFound desc = failed to pull and unpack image: reference does not exist\n  Warning  Failed     2m (x4 over 5m)    kubelet  Error: ErrImagePull"
+}
+
+PLAY RECAP *********************************************************************
+helix-master-01            : ok=3    changed=1    unreachable=0    failed=1    skipped=0

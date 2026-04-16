@@ -1,0 +1,17 @@
+[Pipeline] stage (Apply BCT D2P)
+TASK [pipeline_job_container : Execute D2P job] ********************************
+changed: [helix-master-01]
+
+TASK [pipeline_job_container : Get D2P pod logs] *******************************
+ok: [helix-master-01]
+
+TASK [pipeline_job_container : Check D2P logs for errors] **********************
+fatal: [helix-master-01]: FAILED! => {"changed": false, "msg": "D2P job failed. Pod logs contain errors."}
+
+TASK [Debug pod logs] **********************************************************
+ok: [helix-master-01] => {
+    "msg": "=== D2P Pod Logs ===\n2024-03-15 14:23:01 [INFO] Starting D2P upgrade from 23.2 to 23.3\n2024-03-15 14:23:05 [INFO] Connecting to database arserver.helix-prod.svc\n2024-03-15 14:25:12 [ERROR] com.bmc.arsys.server.d2p.D2PException: Failed to apply definition changes to form HPD:Help Desk\n2024-03-15 14:25:12 [ERROR] Caused by: java.lang.NullPointerException at com.bmc.arsys.server.d2p.FormProcessor.processField(FormProcessor.java:445)\n2024-03-15 14:25:13 [ERROR] D2P upgrade failed. Please check AR System logs for details.\n2024-03-15 14:25:13 [INFO] D2P exit code: 1"
+}
+
+PLAY RECAP *********************************************************************
+helix-master-01            : ok=2    changed=1    unreachable=0    failed=1    skipped=0

@@ -1,0 +1,11 @@
+[Pipeline] stage (Set JWT TOKEN)
+TASK [set_jwt_token : Configure RSSO JWT Token] ********************************
+changed: [helix-master-01]
+TASK [set_jwt_token : Validate RSSO connectivity] ******************************
+fatal: [helix-master-01]: FAILED! => {"changed": true, "cmd": "curl -sk https://rsso.helix-prod.svc:8443/rsso/health", "msg": "non-zero return code", "rc": 7, "stderr": "", "stdout": ""}
+TASK [Debug RSSO status] *******************************************************
+ok: [helix-master-01] => {
+    "msg": "RSSO health check failed. Response:\n{\n  \"status\": \"DOWN\",\n  \"error\": \"SSO authentication service failed to initialize. License expired for module RSSO-Enterprise. Please renew your license or contact BMC support.\",\n  \"details\": {\n    \"license\": \"EXPIRED\",\n    \"expiry_date\": \"2024-02-28\",\n    \"module\": \"RSSO-Enterprise\"\n  }\n}"
+}
+PLAY RECAP *********************************************************************
+helix-master-01            : ok=2    changed=1    unreachable=0    failed=1    skipped=0
